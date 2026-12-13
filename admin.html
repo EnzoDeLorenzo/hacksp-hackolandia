@@ -1,0 +1,671 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Administração | Hackolândia</title>
+
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/admin.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body class="admin-page">
+
+<div class="admin-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="admin-sidebar" id="adminSidebar">
+
+        <a href="index.html" class="admin-logo">
+            HACKOLÂNDIA<span>.</span>
+            <small>ADMINISTRAÇÃO</small>
+        </a>
+
+        <div class="sidebar-label">PAINEL</div>
+
+        <nav class="admin-nav">
+
+            <a href="#overview" class="admin-nav-link active" data-section="overview">
+                <span>◈</span>
+                Visão geral
+            </a>
+
+            <a href="#proposals" class="admin-nav-link" data-section="proposals">
+                <span>▤</span>
+                Propostas
+                <span class="nav-counter" id="sidebarPendingCount">0</span>
+            </a>
+
+            <a href="#shelters" class="admin-nav-link" data-section="shelters">
+                <span>⌂</span>
+                Abrigos
+                <span class="nav-counter" id="sidebarShelterCount">0</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-label">SISTEMA</div>
+
+        <nav class="admin-nav">
+
+            <a href="index.html" class="admin-nav-link">
+                <span>↗</span>
+                Página inicial
+            </a>
+
+            <a href="solucoes.html" class="admin-nav-link">
+                <span>◇</span>
+                Banco de soluções
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="admin-profile">
+                <div class="admin-avatar" id="adminAvatar">A</div>
+
+                <div class="admin-profile-info">
+                    <strong id="adminName">Administrador</strong>
+                    <small>Equipe administrativa</small>
+                </div>
+            </div>
+
+            <button type="button" id="logoutButton" class="logout-button">
+                <span>↪</span>
+                Sair da conta
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="admin-main">
+
+        <!-- TOPBAR -->
+        <header class="admin-topbar">
+
+            <div class="topbar-left">
+
+                <button
+                    type="button"
+                    class="admin-menu-toggle"
+                    id="adminMenuToggle"
+                    aria-label="Abrir menu"
+                >
+                    ☰
+                </button>
+
+                <div>
+                    <span class="eyebrow">CENTRAL DE CONTROLE</span>
+                    <h1>Administração</h1>
+                </div>
+
+            </div>
+
+            <div class="topbar-right">
+                <span class="system-status">
+                    <span></span>
+                    Sistema operacional
+                </span>
+            </div>
+
+        </header>
+
+
+        <!-- VISÃO GERAL -->
+        <section class="admin-section active" id="overview">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="eyebrow">RESUMO OPERACIONAL</span>
+                    <h2>Visão geral.</h2>
+                    <p>Acompanhe a atividade da central de inovação.</p>
+                </div>
+
+                <button type="button" class="refresh-button" id="refreshButton">
+                    ↻ Atualizar dados
+                </button>
+
+            </div>
+
+            <div class="admin-stats">
+
+                <article class="stat-card">
+                    <div class="stat-icon">▤</div>
+                    <span>Total de propostas</span>
+                    <strong id="totalCount">0</strong>
+                    <small>Propostas recebidas</small>
+                </article>
+
+                <article class="stat-card pending-stat">
+                    <div class="stat-icon">◷</div>
+                    <span>Aguardando análise</span>
+                    <strong id="pendingCount">0</strong>
+                    <small>Precisam de avaliação</small>
+                </article>
+
+                <article class="stat-card approved-stat">
+                    <div class="stat-icon">✓</div>
+                    <span>Aprovadas</span>
+                    <strong id="approvedCount">0</strong>
+                    <small>Publicadas no sistema</small>
+                </article>
+
+                <article class="stat-card rejected-stat">
+                    <div class="stat-icon">×</div>
+                    <span>Rejeitadas</span>
+                    <strong id="rejectedCount">0</strong>
+                    <small>Não aprovadas</small>
+                </article>
+
+            </div>
+
+            <div class="admin-panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <span class="eyebrow">MODERAÇÃO</span>
+                        <h3>Propostas recentes</h3>
+                    </div>
+
+                    <button type="button" class="text-button" data-go-proposals>
+                        Ver todas →
+                    </button>
+                </div>
+
+                <div class="recent-proposals" id="recentProposals">
+                    <div class="admin-empty">
+                        Carregando propostas...
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PROPOSTAS -->
+        <section class="admin-section proposals-section" id="proposals">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="eyebrow">GERENCIAMENTO</span>
+                    <h2>Banco de propostas.</h2>
+                    <p>Analise, aprove ou rejeite as contribuições recebidas.</p>
+                </div>
+
+            </div>
+
+            <div class="proposal-toolbar">
+
+                <div class="proposal-filters" id="proposalFilters">
+
+                    <button type="button" class="filter-button active" data-filter="all">
+                        Todas
+                    </button>
+
+                    <button type="button" class="filter-button" data-filter="pending">
+                        Pendentes
+                    </button>
+
+                    <button type="button" class="filter-button" data-filter="approved">
+                        Aprovadas
+                    </button>
+
+                    <button type="button" class="filter-button" data-filter="rejected">
+                        Rejeitadas
+                    </button>
+
+                </div>
+
+                <div class="proposal-search">
+                    <span>⌕</span>
+
+                    <input
+                        type="search"
+                        id="proposalSearch"
+                        placeholder="Buscar proposta..."
+                    >
+                </div>
+
+            </div>
+
+            <div class="admin-panel proposals-panel">
+
+                <div class="proposal-list-header">
+                    <span>PROPOSTA</span>
+                    <span>CATEGORIA</span>
+                    <span>AUTOR</span>
+                    <span>STATUS</span>
+                    <span>DATA</span>
+                    <span></span>
+                </div>
+
+                <div class="proposal-list" id="proposalList">
+                    <div class="admin-empty">
+                        Carregando propostas...
+                    </div>
+                </div>
+
+                <div class="proposal-list-footer">
+                    <span id="proposalResultCount">0 propostas</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ABRIGOS -->
+        <section class="admin-section shelters-section" id="shelters">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="eyebrow">GERENCIAMENTO DE INFRAESTRUTURA</span>
+                    <h2>Rede de abrigos.</h2>
+                    <p>Cadastre, atualize e acompanhe os abrigos disponíveis no sistema.</p>
+                </div>
+
+                <button type="button" class="refresh-button" id="refreshSheltersButton">
+                    ↻ Atualizar
+                </button>
+
+            </div>
+
+
+            <!-- INDICADORES -->
+            <div class="admin-stats">
+
+                <article class="stat-card">
+                    <div class="stat-icon">⌂</div>
+                    <span>Total de abrigos</span>
+                    <strong id="shelterCount">0</strong>
+                    <small>Unidades cadastradas</small>
+                </article>
+
+                <article class="stat-card approved-stat">
+                    <div class="stat-icon">✓</div>
+                    <span>Disponíveis</span>
+                    <strong id="shelterAvailableCount">0</strong>
+                    <small>Aptos para receber pessoas</small>
+                </article>
+
+                <article class="stat-card pending-stat">
+                    <div class="stat-icon">◷</div>
+                    <span>Em preparação</span>
+                    <strong id="shelterPreparingCount">0</strong>
+                    <small>Não estão operacionais</small>
+                </article>
+
+                <article class="stat-card rejected-stat">
+                    <div class="stat-icon">×</div>
+                    <span>Lotados</span>
+                    <strong id="shelterFullCount">0</strong>
+                    <small>Capacidade atingida</small>
+                </article>
+
+            </div>
+
+
+            <!-- LISTA DE ABRIGOS -->
+            <div class="admin-panel">
+
+                <div class="panel-heading">
+
+                    <div>
+                        <span class="eyebrow">INFRAESTRUTURA</span>
+                        <h3>Abrigos cadastrados</h3>
+                    </div>
+
+                    <button
+                        type="button"
+                        class="shelter-create-button"
+                        id="openShelterFormButton"
+                    >
+                        + Novo abrigo
+                    </button>
+
+                </div>
+
+                <div class="shelter-toolbar">
+
+                    <div class="shelter-search">
+                        <span>⌕</span>
+
+                        <input
+                            type="search"
+                            id="shelterSearch"
+                            placeholder="Buscar abrigo..."
+                        >
+                    </div>
+
+                    <select id="shelterStatusFilter" class="shelter-filter">
+                        <option value="all">Todos os status</option>
+                        <option value="available">Disponíveis</option>
+                        <option value="preparing">Em preparação</option>
+                        <option value="full">Lotados</option>
+                        <option value="inactive">Inativos</option>
+                    </select>
+
+                </div>
+
+                <div class="shelter-list" id="shelterList">
+                    <div class="admin-empty">
+                        Os abrigos cadastrados aparecerão aqui.
+                    </div>
+                </div>
+
+                <div class="proposal-list-footer">
+                    <span id="shelterResultCount">0 abrigos</span>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- MODAL DE DETALHES DAS PROPOSTAS -->
+<div class="modal-overlay" id="proposalModal">
+
+    <div class="proposal-modal">
+
+        <div class="modal-header">
+
+            <div>
+                <span class="eyebrow">DETALHES DA CONTRIBUIÇÃO</span>
+                <h2 id="modalTitle">Proposta</h2>
+            </div>
+
+            <button
+                type="button"
+                class="modal-close"
+                id="closeModal"
+                aria-label="Fechar"
+            >
+                ×
+            </button>
+
+        </div>
+
+        <div class="modal-body">
+
+            <div class="modal-meta">
+                <span id="modalCategory">Categoria</span>
+                <span id="modalStatus">Pendente</span>
+            </div>
+
+            <div class="modal-author">
+                <div class="admin-avatar" id="modalAvatar">A</div>
+
+                <div>
+                    <strong id="modalAuthor">Autor</strong>
+                    <small id="modalDate">Data de envio</small>
+                </div>
+            </div>
+
+            <div class="modal-description">
+                <span class="eyebrow">DESCRIÇÃO DA PROPOSTA</span>
+                <p id="modalDescription"></p>
+            </div>
+
+        </div>
+
+        <div class="modal-actions" id="modalActions">
+
+            <button type="button" class="reject-button" id="rejectButton">
+                Rejeitar proposta
+            </button>
+
+            <button type="button" class="approve-button" id="approveButton">
+                Aprovar proposta →
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- MODAL DE CADASTRO E EDIÇÃO DE ABRIGOS -->
+<div class="modal-overlay shelter-modal-overlay" id="shelterModal">
+
+    <div
+        class="shelter-modal-content"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="shelterModalTitle"
+    >
+
+        <div class="shelter-form-header">
+
+            <div>
+                <span class="eyebrow">GERENCIAMENTO DE INFRAESTRUTURA</span>
+                <h2 id="shelterModalTitle">Cadastrar abrigo.</h2>
+            </div>
+
+            <button
+                type="button"
+                class="modal-close"
+                id="closeShelterModal"
+                aria-label="Fechar"
+            >
+                ×
+            </button>
+
+        </div>
+
+        <form id="shelterForm" class="shelter-form">
+
+            <input type="hidden" id="shelterId">
+
+            <div class="shelter-form-grid">
+
+                <div class="shelter-form-group">
+                    <label for="shelterName">Nome do abrigo *</label>
+                    <input
+                        type="text"
+                        id="shelterName"
+                        maxlength="100"
+                        placeholder="Ex.: Abrigo Central Norte"
+                        required
+                    >
+                </div>
+
+                <div class="shelter-form-group">
+                    <label for="shelterCode">Código de identificação *</label>
+                    <input
+                        type="text"
+                        id="shelterCode"
+                        maxlength="30"
+                        placeholder="Ex.: HCK-001"
+                        required
+                    >
+                </div>
+
+                <div class="shelter-form-group">
+                    <label for="shelterCity">Cidade *</label>
+                    <input
+                        type="text"
+                        id="shelterCity"
+                        maxlength="100"
+                        placeholder="Cidade"
+                        required
+                    >
+                </div>
+
+                <div class="shelter-form-group">
+                    <label for="shelterState">Estado *</label>
+                    <input
+                        type="text"
+                        id="shelterState"
+                        maxlength="100"
+                        placeholder="Estado"
+                        required
+                    >
+                </div>
+
+                <div class="shelter-form-group shelter-full-width">
+                    <label for="shelterAddress">Endereço completo *</label>
+                    <input
+                        type="text"
+                        id="shelterAddress"
+                        maxlength="200"
+                        placeholder="Rua, número, bairro..."
+                        required
+                    >
+                </div>
+
+                <div class="shelter-form-group">
+                    <label for="shelterCapacity">Capacidade máxima de pessoas *</label>
+                    <input
+                        type="number"
+                        id="shelterCapacity"
+                        min="1"
+                        max="100000"
+                        placeholder="Ex.: 500"
+                        required
+                    >
+                </div>
+
+                <div class="shelter-form-group">
+                    <label for="shelterRooms">Quantidade de quartos *</label>
+                    <input
+                        type="number"
+                        id="shelterRooms"
+                        min="0"
+                        max="10000"
+                        placeholder="Ex.: 50"
+                        required
+                    >
+                </div>
+
+                <div class="shelter-form-group">
+                    <label for="shelterStatus">Status operacional *</label>
+                    <select id="shelterStatus" required>
+                        <option value="preparing">Em preparação</option>
+                        <option value="available">Disponível</option>
+                        <option value="full">Lotado</option>
+                        <option value="inactive">Inativo</option>
+                    </select>
+                </div>
+
+                <div class="shelter-form-group">
+                    <label for="shelterImage">URL da imagem</label>
+                    <input
+                        type="url"
+                        id="shelterImage"
+                        placeholder="https://..."
+                    >
+                </div>
+
+                <div class="shelter-form-group shelter-full-width">
+                    <label for="shelterDescription">Descrição do abrigo *</label>
+                    <textarea
+                        id="shelterDescription"
+                        rows="4"
+                        maxlength="2000"
+                        placeholder="Descreva a estrutura, localização e condições do abrigo..."
+                        required
+                    ></textarea>
+                </div>
+
+                <div class="shelter-form-group shelter-full-width">
+
+                    <label>Recursos disponíveis</label>
+
+                    <div class="shelter-resources-field">
+
+                        <label class="shelter-resource-option">
+                            <input type="checkbox" name="shelterResource" value="water">
+                            Água potável
+                        </label>
+
+                        <label class="shelter-resource-option">
+                            <input type="checkbox" name="shelterResource" value="food">
+                            Alimentação
+                        </label>
+
+                        <label class="shelter-resource-option">
+                            <input type="checkbox" name="shelterResource" value="energy">
+                            Energia elétrica
+                        </label>
+
+                        <label class="shelter-resource-option">
+                            <input type="checkbox" name="shelterResource" value="medical">
+                            Atendimento médico
+                        </label>
+
+                        <label class="shelter-resource-option">
+                            <input type="checkbox" name="shelterResource" value="internet">
+                            Comunicação
+                        </label>
+
+                        <label class="shelter-resource-option">
+                            <input type="checkbox" name="shelterResource" value="accessibility">
+                            Acessibilidade
+                        </label>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="shelter-form-actions">
+
+                <button
+                    type="button"
+                    class="reject-button"
+                    id="cancelShelterButton"
+                >
+                    Cancelar
+                </button>
+
+                <button
+                    type="submit"
+                    class="approve-button"
+                    id="saveShelterButton"
+                >
+                    Salvar abrigo →
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- FEEDBACK -->
+<div class="admin-toast" id="adminToast" aria-live="polite"></div>
+
+<div class="admin-overlay" id="adminOverlay"></div>
+
+
+<!-- SCRIPTS -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+<script src="js/admin.js"></script>
+<script src="js/shelters-admin.js"></script>
+
+</body>
+</html>

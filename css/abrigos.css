@@ -1,0 +1,541 @@
+
+.shelters-page {
+    padding-top: 82px;
+}
+
+/* HERO */
+
+.shelters-hero {
+    min-height: 560px;
+    display: flex;
+    align-items: center;
+    padding: 90px 10%;
+    position: relative;
+    background:
+        linear-gradient(90deg, #080B13 5%, rgba(8,11,19,.8) 55%, rgba(8,11,19,.25)),
+        url('../assets/images/planet.jpg') center / cover;
+}
+
+.shelters-hero-content {
+    max-width: 650px;
+    position: relative;
+    z-index: 2;
+}
+
+.shelters-hero h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(60px, 8vw, 105px);
+    line-height: .95;
+    letter-spacing: -6px;
+    margin-bottom: 25px;
+}
+
+.shelters-hero h1 span {
+    color: var(--accent);
+}
+
+.shelters-hero p {
+    max-width: 470px;
+    color: #AEB8C9;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.shelter-alert {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 30px;
+    padding: 13px 17px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    color: #C3C9D7;
+}
+
+.alert-dot {
+    width: 7px;
+    height: 7px;
+    background: #8ED6A4;
+    border-radius: 50%;
+    box-shadow: 0 0 12px #8ED6A4;
+}
+
+
+/* CATÁLOGO */
+
+.shelters-catalog {
+    padding: 110px 10%;
+}
+
+.catalog-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.catalog-heading h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(35px, 5vw, 55px);
+    letter-spacing: -2px;
+}
+
+.catalog-heading p {
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.catalog-count {
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 2px;
+    white-space: nowrap;
+}
+
+.shelter-filters {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 35px;
+}
+
+.filter-button {
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    padding: 11px 18px;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 11px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.filter-button:hover,
+.filter-button.active {
+    background: var(--accent);
+    color: #080B13;
+    border-color: var(--accent);
+}
+
+.shelters-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+
+/* CARDS */
+
+.shelter-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    overflow: hidden;
+    transition: .35s;
+}
+
+.shelter-card:hover {
+    transform: translateY(-7px);
+    border-color: rgba(169,154,255,.5);
+}
+
+.shelter-image {
+    height: 220px;
+    position: relative;
+    background-size: cover;
+    background-position: center;
+}
+
+.shelter-image::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg, rgba(8,11,19,.7), transparent);
+}
+
+.shelter-badge {
+    position: absolute;
+    z-index: 2;
+    top: 16px;
+    left: 16px;
+    background: rgba(8,11,19,.8);
+    border: 1px solid var(--border);
+    padding: 8px 11px;
+    font-size: 9px;
+    letter-spacing: 1px;
+    border-radius: 3px;
+}
+
+.shelter-card-content {
+    padding: 23px;
+}
+
+.shelter-location {
+    color: var(--accent);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    margin-bottom: 12px;
+}
+
+.shelter-card h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 23px;
+    margin-bottom: 10px;
+}
+
+.shelter-card p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+    min-height: 44px;
+}
+
+.shelter-card-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 20px 0;
+    margin-top: 15px;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.shelter-card-info div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.shelter-card-info span {
+    font-size: 9px;
+    color: var(--muted);
+}
+
+.shelter-card-info strong {
+    font-size: 13px;
+}
+
+.shelter-card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.shelter-price {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.shelter-price span {
+    font-size: 9px;
+    color: var(--muted);
+}
+
+.shelter-price strong {
+    font-size: 17px;
+}
+
+.details-button {
+    background: transparent;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    padding: 11px 14px;
+    font-family: inherit;
+    font-size: 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.details-button:hover {
+    background: var(--accent);
+    color: #080B13;
+}
+
+
+/* MODAL */
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: rgba(0,0,0,.8);
+    backdrop-filter: blur(12px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    opacity: 0;
+    visibility: hidden;
+    transition: .3s;
+}
+
+.modal-overlay.open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.shelter-modal {
+    width: 100%;
+    max-width: 850px;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    background: #101522;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    display: grid;
+    grid-template-columns: .9fr 1.1fr;
+    transform: translateY(25px);
+    transition: .3s;
+}
+
+.modal-overlay.open .shelter-modal {
+    transform: translateY(0);
+}
+
+.modal-close {
+    position: absolute;
+    right: 15px;
+    top: 15px;
+    z-index: 5;
+    width: 38px;
+    height: 38px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: rgba(8,11,19,.8);
+    color: white;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.modal-image {
+    min-height: 100%;
+    background-position: center;
+    background-size: cover;
+}
+
+.modal-content {
+    padding: 35px;
+}
+
+.modal-content h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.modal-content > p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.modal-specifications {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    padding: 22px 0;
+    margin: 22px 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.modal-specifications div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.modal-specifications span,
+.price-label {
+    font-size: 8px;
+    letter-spacing: 1px;
+    color: var(--muted);
+}
+
+.modal-specifications strong {
+    font-size: 15px;
+}
+
+.modal-content h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    margin-bottom: 15px;
+}
+
+.amenities-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 25px;
+}
+
+.amenity {
+    background: #1A2335;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 9px 11px;
+    font-size: 10px;
+    color: #CFD4E0;
+}
+
+.reservation-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 20px 0;
+    border-top: 1px solid var(--border);
+}
+
+.reservation-box > div:first-child {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.reservation-box > div:first-child strong {
+    font-size: 23px;
+}
+
+.reservation-box small {
+    font-size: 9px;
+    color: var(--muted);
+}
+
+.quantity-control {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.quantity-control button {
+    width: 33px;
+    height: 33px;
+    background: transparent;
+    border: 1px solid var(--border);
+    color: white;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.quantity-control span {
+    min-width: 15px;
+    text-align: center;
+}
+
+.reservation-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.reservation-total span {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.reservation-total strong {
+    font-size: 22px;
+    color: var(--accent);
+}
+
+.reserve-button {
+    width: 100%;
+    padding: 17px;
+    border: 0;
+    border-radius: 4px;
+    background: var(--accent);
+    color: #080B13;
+    font-family: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.reserve-button:hover {
+    background: white;
+}
+
+.modal-disclaimer {
+    margin-top: 13px;
+    text-align: center;
+    font-size: 9px !important;
+}
+
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 1050px) {
+    .shelters-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+    .shelters-hero {
+        min-height: 500px;
+        padding: 80px 7%;
+    }
+
+    .shelters-hero h1 {
+        letter-spacing: -4px;
+    }
+
+    .shelters-catalog {
+        padding: 80px 7%;
+    }
+
+    .catalog-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .shelters-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .shelter-image {
+        height: 230px;
+    }
+
+    .shelter-modal {
+        grid-template-columns: 1fr;
+    }
+
+    .modal-image {
+        min-height: 180px;
+    }
+
+    .modal-content {
+        padding: 25px 20px;
+    }
+}
+
+@media (max-width: 400px) {
+    .shelter-card-footer {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .details-button {
+        width: 100%;
+    }
+
+    .modal-specifications {
+        gap: 5px;
+    }
+
+    .modal-specifications strong {
+        font-size: 12px;
+    }
+}

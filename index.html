@@ -1,18 +1,333 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale = 1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Apagão Solar | Hackolândia</title>
+    <title>Hackolândia — O fim da luz</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/global.css">
 </head>
-<header>
-    <h1 class='Header-Title'>Hackoplândia.gov</h1>
-<nav>
-    <a href="index.html">Início</a>
-    <a href="#previsão">\Previsão</a>
-    <a href="abrigo.html" >Abrigo</a>
-    <a href="prevenir.html">Prevenção</a>
-    <a href="soluções.html">Soluções</a>
-</nav>
+
+<body>  
+    <header class="navbar">
+    <a href="index.html" class="logo">HACKOLÂNDIA<span>.</span></a>
+
+    <nav class="nav-links" id="navLinks">
+        <a href="index.html" class="active">Início</a>
+        <a href="abrigos.html">Abrigos</a>
+        <a href="prevencao.html">Prevenção</a>
+        <a href="solucoes.html">Soluções</a>
+        
+        <a href="simulacao.html" >Simulação</a>
+        <a href="entrar.html" id="accountLink">Entrar</a>
+    </nav>
+
+    <a href="entrar.html" class="nav-button" id="navSubmitButton">
+        Enviar uma ideia
+    </a>
+
+    <button
+        class="menu-toggle"
+        id="menuToggle"
+        aria-label="Abrir menu"
+        aria-expanded="false"
+    >
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+</header>
+    <main>
+
+        <!-- HERO -->
+
+        <section class="hero" id="inicio">
+
+            <div class="hero-image"></div>
+            <div class="hero-overlay"></div>
+
+            <div class="hero-content">
+                <span class="eyebrow">
+                    DEPARTAMENTO DE MONITORAMENTO ASTRONÔMICO
+                </span>
+
+                <h1>
+                    O fim<br>
+                    da <span>luz.</span>
+                </h1>
+
+                <p>
+                    Um futuro sem energia estelar.
+                    Uma civilização diante de sua maior ameaça.
+                </p>
+
+                <a href="#alerta" class="primary-button">
+                    Descobrir o que está acontecendo
+                    <span>↓</span>
+                </a>
+            </div>
+
+            <div class="hero-footer">
+                <span>HACKOLÂNDIA / SISTEMA DE ALERTA 001</span>
+                <span>MONITORAMENTO ATIVO</span>
+            </div>
+
+        </section>
+
+
+        <!-- EXPERIÊNCIA DE APOCALIPSE -->
+
+        <section class="apocalypse" id="alerta">
+
+            <div class="apocalypse-sticky">
+
+                <div class="sky"></div>
+
+                <div class="star-light"></div>
+
+                <div class="apocalypse-planet"></div>
+
+                <div class="apocalypse-content">
+
+                    <article class="story-step step-one">
+                        <span class="eyebrow">01 / O PRIMEIRO SINAL</span>
+
+                        <h2>
+                            A luz está<br>
+                            <span>enfraquecendo.</span>
+                        </h2>
+
+                        <p>
+                            Durante gerações, Sirius sustentou a vida
+                            e a tecnologia de Hackolândia.
+                            Agora, observatórios detectam alterações
+                            preocupantes em seu comportamento.
+                        </p>
+                    </article>
+
+                    <article class="story-step step-two">
+                        <span class="eyebrow">02 / O COLAPSO</span>
+
+                        <h2>
+                            O frio está<br>
+                            chegando.
+                        </h2>
+
+                        <p>
+                            Sem energia suficiente, os ecossistemas
+                            entram em colapso. A fotossíntese é
+                            comprometida e as temperaturas começam
+                            a cair.
+                        </p>
+                    </article>
+
+                    <article class="story-step step-three">
+                        <span class="eyebrow">03 / O SILÊNCIO</span>
+
+                        <h2>
+                            Uma civilização<br>
+                            sem sua estrela.
+                        </h2>
+
+                        <p>
+                            O céu escurece. A tecnologia falha.
+                            A população precisa encontrar uma maneira
+                            de sobreviver.
+                        </p>
+                    </article>
+
+                </div>
+
+                <div class="scroll-indicator">
+                    CONTINUE DESCENDO
+                    <span>↓</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- EVIDÊNCIAS -->
+
+        <section class="evidence" id="evidencias">
+
+            <div class="section-heading">
+
+                <span class="eyebrow">CENTRAL DE OBSERVAÇÃO / 002</span>
+
+                <h2>
+                    Os sinais de<br>
+                    <span>um colapso.</span>
+                </h2>
+
+                <p>
+                    Estrelas não apagam como lâmpadas.
+                    Muito antes de a luz visível desaparecer,
+                    o interior estelar pode revelar mudanças
+                    em sua estrutura e atividade.
+                </p>
+
+            </div>
+
+            <div class="evidence-grid">
+
+                <article class="evidence-card">
+                    <span class="card-number">01</span>
+                    <div class="card-icon">◉</div>
+                    <h3>Neutrinos</h3>
+                    <p>
+                        Partículas produzidas em reações nucleares
+                        permitem investigar os processos que
+                        acontecem no interior das estrelas.
+                    </p>
+                    <span class="card-tag">OBSERVAÇÃO INTERNA</span>
+                </article>
+
+                <article class="evidence-card">
+                    <span class="card-number">02</span>
+                    <div class="card-icon">〰</div>
+                    <h3>Oscilações internas</h3>
+                    <p>
+                        Ondas acústicas atravessam o interior solar.
+                        Seu estudo permite investigar a estrutura
+                        e os movimentos internos da estrela.
+                    </p>
+                    <span class="card-tag">HELiossismologia</span>
+                </article>
+
+                <article class="evidence-card">
+                    <span class="card-number">03</span>
+                    <div class="card-icon">◎</div>
+                    <h3>Contração estelar</h3>
+                    <p>
+                        Alterações no equilíbrio entre gravidade
+                        e pressão interna podem modificar
+                        a estrutura de uma estrela.
+                    </p>
+                    <span class="card-tag">ESTRUTURA ESTELAR</span>
+                </article>
+
+                <article class="evidence-card">
+                    <span class="card-number">04</span>
+                    <div class="card-icon">✳</div>
+                    <h3>Coroa estelar</h3>
+                    <p>
+                        A atmosfera externa da estrela apresenta
+                        fenômenos magnéticos e térmicos que
+                        ajudam a compreender sua atividade.
+                    </p>
+                    <span class="card-tag">ATIVIDADE ESTELAR</span>
+                </article>
+
+                <article class="evidence-card">
+                    <span class="card-number">05</span>
+                    <div class="card-icon">⌁</div>
+                    <h3>Batimento magnético</h3>
+                    <p>
+                        O ciclo magnético solar, de aproximadamente
+                        11 anos, influencia a formação de manchas
+                        e outros fenômenos da superfície.
+                    </p>
+                    <span class="card-tag">CICLO MAGNÉTICO</span>
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- DADOS -->
+
+        <section class="statistics">
+
+            <div class="section-heading">
+                <span class="eyebrow">ARQUIVO ASTRONÔMICO / 003</span>
+
+                <h2>
+                    Os números<br>
+                    <span>de uma estrela.</span>
+                </h2>
+            </div>
+
+            <div class="statistics-grid">
+
+                <div class="stat">
+                    <strong>1.392.700</strong>
+                    <span>KM / DIÂMETRO SOLAR DE REFERÊNCIA</span>
+                </div>
+
+                <div class="stat">
+                    <strong>11</strong>
+                    <span>ANOS / CICLO MAGNÉTICO APROXIMADO</span>
+                </div>
+
+            </div>
+
+            <p class="disclaimer">
+                Dados de referência do Sol real. Os cenários de
+                colapso apresentados neste portal fazem parte
+                da simulação narrativa de Hackolândia.
+            </p>
+
+        </section>
+
+
+        <!-- SOBREVIVÊNCIA -->
+
+        <section class="survival" id="sobrevivencia">
+
+            <div class="survival-content">
+
+                <span class="eyebrow">PROTOCOLO DE SOBREVIVÊNCIA / 004</span>
+
+                <h2>
+                    Ainda existe<br>
+                    <span>esperança.</span>
+                </h2>
+
+                <p>
+                    A sobrevivência de Hackolândia dependerá
+                    da capacidade de adaptação de sua população,
+                    da pesquisa científica e de novas fontes
+                    de energia.
+                </p>
+
+                <div class="survival-actions">
+                    <a href="abrigos.html" class="primary-button">
+                        Encontrar um abrigo →
+                    </a>
+
+                    <a href="prevencao.html" class="secondary-button">
+                        Conhecer a prevenção
+                    </a>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+        <a href="#" class="logo">HACKOLÂNDIA<span>.</span></a>
+
+        <p>
+            Um planeta. Uma estrela. Uma última esperança.
+        </p>
+
+        <span>© 2026 DEPARTAMENTO DE HACKOLÂNDIA</span>
+    </footer>
+
+    <script src="js/main.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Simulação | Hackolândia</title>
+
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/simulacao.css">
+
+    <!-- Three.js -->
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
+        }
+    }
+    </script>
+</head>
+
+<body>
+
+    <header class="navbar">
+    <a href="index.html" class="logo">HACKOLÂNDIA<span>.</span></a>
+
+    <nav class="nav-links" id="navLinks">
+        <a href="index.html">Início</a>
+        <a href="abrigos.html">Abrigos</a>
+        <a href="prevencao.html">Prevenção</a>
+        <a href="solucoes.html">Soluções</a>
+        
+        <a href="simulacao.html" class="active">Simulação</a>
+        <a href="entrar.html" id="accountLink">Entrar</a>
+    </nav>
+
+    <a href="entrar.html" class="nav-button" id="navSubmitButton">
+        Enviar uma ideia
+    </a>
+
+    <button
+        class="menu-toggle"
+        id="menuToggle"
+        aria-label="Abrir menu"
+        aria-expanded="false"
+    >
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+</header>
+
+    <main class="simulation-container">
+
+        <section class="simulation-intro">
+            <span class="eyebrow">CENÁRIO HIPOTÉTICO</span>
+            <h2>Quando a luz desaparece.</h2>
+            <p>
+                Acompanhe os efeitos do apagão de Sirius sobre a Hackolândia.
+                Explore o planeta em três dimensões e avance pela linha do tempo.
+            </p>
+        </section>
+
+        <section class="simulation-layout">
+
+            <div class="planet-panel">
+
+                <div id="planetCanvas"></div>
+
+                <div class="planet-label">
+                    <span>VISUALIZAÇÃO PLANETÁRIA</span>
+                    <strong>PLANETA HACKOLÂNDIA</strong>
+                </div>
+
+                <div class="planet-help">
+                    Arraste para girar · Scroll para aproximar
+                </div>
+
+            </div>
+
+            <aside class="data-panel">
+
+                <div class="data-card star-card">
+                    <span class="data-label">ESTRELA</span>
+                    <div class="star-indicator" id="starIndicator"></div>
+                    <h3>Sirius</h3>
+                    <p id="starStatus">Brilho normal</p>
+                </div>
+
+                <div class="data-card temperature-card">
+                    <span class="data-label">TEMPERATURA</span>
+
+                    <div class="temperature-display">
+                        <strong id="temperatureValue">15</strong>
+                        <span>°C</span>
+                    </div>
+
+                    <div class="thermometer">
+                        <div class="thermometer-track">
+                            <div id="thermometerFill"></div>
+                        </div>
+                        <span id="temperatureStatus">Condições iniciais</span>
+                    </div>
+                </div>
+
+                <div class="data-card event-card">
+                    <span class="data-label">EVENTO ATUAL</span>
+                    <h3 id="eventTitle">Equilíbrio</h3>
+                    <p id="eventDescription">
+                        O planeta recebe iluminação normalmente.
+                    </p>
+                </div>
+
+            </aside>
+
+        </section>
+
+        <section class="timeline-panel">
+
+            <div class="timeline-heading">
+                <div>
+                    <span class="eyebrow">CONTROLE TEMPORAL</span>
+                    <h2>Linha do tempo</h2>
+                </div>
+
+                <span id="timelinePercentage">0%</span>
+            </div>
+
+            <input
+                type="range"
+                id="timelineSlider"
+                min="0"
+                max="100"
+                value="0"
+            >
+
+            <div class="timeline-labels">
+                <span>Antes do apagão</span>
+                <span>Apagão</span>
+                <span>Resfriamento</span>
+                <span>Estado final</span>
+            </div>
+
+            <div class="timeline-controls">
+                <button id="resetButton">↺ Reiniciar</button>
+                <button id="playButton">▶ Iniciar simulação</button>
+            </div>
+
+        </section>
+
+        <p class="simulation-disclaimer">
+            Simulação visual educativa. Os valores de temperatura e a evolução
+            temporal são ilustrativos, não previsões científicas.
+        </p>
+
+    </main>
+
+    <script type="module" src="js/simulacao.js"></script>
+
+</body>
+</html>

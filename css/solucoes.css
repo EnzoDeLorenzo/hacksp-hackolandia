@@ -1,0 +1,888 @@
+
+.solutions-hero {
+    min-height: 610px;
+    padding: 145px 8% 100px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    background:
+        linear-gradient(90deg, rgba(8,11,19,.98), rgba(8,11,19,.78), rgba(8,11,19,.35)),
+        url("../assets/images/planet.jpg") center/cover;
+    border-bottom: 1px solid var(--border);
+}
+
+.solutions-hero-content {
+    max-width: 720px;
+}
+
+.eyebrow {
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.solutions-hero h1 {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: clamp(43px, 6vw, 76px);
+    line-height: 1.08;
+    letter-spacing: -3px;
+    margin: 25px 0;
+}
+
+.solutions-hero h1 span {
+    color: var(--accent);
+}
+
+.solutions-hero p {
+    max-width: 560px;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.primary-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 22px;
+    margin-top: 30px;
+    padding: 16px 22px;
+    background: var(--accent);
+    color: #080B13;
+    border-radius: 4px;
+    font-weight: 700;
+    font-size: 13px;
+    transition: .3s;
+}
+
+.primary-button:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.12);
+}
+
+.hero-coordinates {
+    position: absolute;
+    bottom: 35px;
+    right: 8%;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    text-align: right;
+}
+
+.hero-coordinates span {
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 1.5px;
+}
+
+.hero-coordinates strong {
+    font-size: 12px;
+    color: white;
+}
+
+.solutions-intro {
+    padding: 105px 8% 70px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 70px;
+    align-items: end;
+}
+
+.solutions-intro h2,
+.ideas-heading h2,
+.submission-info h2,
+.submit-intro h2,
+.my-ideas-section h2 {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: clamp(32px, 4vw, 47px);
+    line-height: 1.15;
+    letter-spacing: -1.5px;
+    margin-top: 18px;
+}
+
+.solutions-intro p,
+.ideas-heading p,
+.submit-intro > p,
+.my-ideas-section > div:first-child > p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* CARROSSEL */
+
+.ideas-section {
+    padding: 50px 8% 110px;
+}
+
+.ideas-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+.carousel-controls {
+    display: flex;
+    gap: 10px;
+}
+
+.carousel-controls button {
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: white;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 20px;
+    transition: .2s;
+}
+
+.carousel-controls button:hover {
+    background: var(--accent);
+    color: #080B13;
+}
+
+.ideas-carousel {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.idea-card {
+    min-width: 0;
+    padding: 28px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    transition: .3s;
+}
+
+.idea-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(169,154,255,.5);
+}
+
+.idea-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.idea-category,
+.idea-status {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+}
+
+.idea-category {
+    color: var(--accent);
+}
+
+.idea-status {
+    padding: 7px 9px;
+    border-radius: 3px;
+}
+
+.idea-status.approved {
+    background: rgba(117,214,154,.12);
+    color: #75d69a;
+}
+
+.idea-symbol {
+    font-size: 32px;
+    margin: 35px 0 20px;
+}
+
+.idea-card h3 {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.idea-card > p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+    min-height: 94px;
+}
+
+.idea-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+    margin-top: 25px;
+}
+
+.author-avatar {
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--surface-light);
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.idea-author div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.idea-author strong {
+    font-size: 12px;
+}
+
+.idea-author small {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.carousel-indicators {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 30px;
+}
+
+.carousel-indicators button {
+    width: 7px;
+    height: 7px;
+    border: 0;
+    border-radius: 50%;
+    background: #4d5362;
+    cursor: pointer;
+}
+
+.carousel-indicators button.active {
+    background: var(--accent);
+    width: 22px;
+    border-radius: 10px;
+}
+
+/* ETAPAS */
+
+.submission-info {
+    padding: 100px 8%;
+    background: #0c111d;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.submission-steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 35px;
+    margin-top: 55px;
+}
+
+.submission-steps article {
+    border-top: 1px solid var(--border);
+    padding-top: 25px;
+}
+
+.submission-steps article > span {
+    color: var(--accent);
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.submission-steps h3 {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 20px;
+    margin: 22px 0 12px;
+}
+
+.submission-steps p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* FORMULÁRIO */
+
+.submit-section {
+    padding: 110px 8%;
+    display: grid;
+    grid-template-columns: .85fr 1.15fr;
+    gap: 90px;
+    align-items: start;
+}
+
+.submit-intro {
+    position: sticky;
+    top: 100px;
+}
+
+.submit-intro > p {
+    max-width: 400px;
+    margin-top: 20px;
+}
+
+.submission-notice {
+    display: flex;
+    gap: 12px;
+    padding: 18px;
+    margin-top: 35px;
+    background: rgba(169,154,255,.07);
+    border: 1px solid rgba(169,154,255,.2);
+    border-radius: 5px;
+}
+
+.submission-notice > span {
+    color: var(--accent);
+    font-size: 18px;
+}
+
+.submission-notice p {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.idea-form {
+    padding: 35px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 24px;
+}
+
+.form-field label {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+    width: 100%;
+    padding: 15px;
+    background: #0b101b;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    outline: none;
+    font-family: "DM Sans", sans-serif;
+    font-size: 13px;
+    transition: .2s;
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+    border-color: var(--accent);
+}
+
+.form-field input::placeholder,
+.form-field textarea::placeholder {
+    color: #697184;
+}
+
+.form-field textarea {
+    resize: vertical;
+    min-height: 140px;
+}
+
+.form-field select option {
+    background: #101522;
+}
+
+.character-count {
+    text-align: right;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.submit-button {
+    width: 100%;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    background: var(--accent);
+    color: #080B13;
+    border: 0;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.submit-button:hover {
+    filter: brightness(1.12);
+    transform: translateY(-2px);
+}
+
+.form-feedback {
+    margin-top: 18px;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.form-feedback.success {
+    color: #75d69a;
+}
+
+.form-feedback.error {
+    color: #ff8585;
+}
+
+/* ACOMPANHAMENTO */
+
+.my-ideas-section {
+    padding: 90px 8%;
+    background: #0c111d;
+    border-top: 1px solid var(--border);
+}
+
+.my-ideas-list {
+    display: grid;
+    gap: 12px;
+    margin-top: 35px;
+}
+
+.empty-ideas {
+    padding: 35px;
+    border: 1px dashed var(--border);
+    border-radius: 5px;
+    text-align: center;
+    color: var(--muted);
+}
+
+.empty-ideas span {
+    display: block;
+    color: var(--accent);
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.empty-ideas p {
+    font-size: 13px;
+}
+
+.my-idea-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 22px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+}
+
+.my-idea-item h3 {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 16px;
+    margin-bottom: 7px;
+}
+
+.my-idea-item p {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.idea-status.pending {
+    color: #e7c46c;
+    background: rgba(231,196,108,.1);
+}
+
+@media (max-width: 950px) {
+    .solutions-intro {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .ideas-carousel {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ideas-carousel .idea-card:last-child {
+        display: none;
+    }
+
+    .submit-section {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .submit-intro {
+        position: static;
+    }
+}
+
+@media (max-width: 650px) {
+    .solutions-hero {
+        min-height: 600px;
+        padding: 120px 7% 90px;
+        background-position: 60% center;
+    }
+
+    .solutions-hero h1 {
+        font-size: 43px;
+        letter-spacing: -2px;
+    }
+
+    .hero-coordinates {
+        left: 7%;
+        right: auto;
+        text-align: left;
+    }
+
+    .solutions-intro,
+    .ideas-section,
+    .submission-info,
+    .submit-section,
+    .my-ideas-section {
+        padding: 75px 7%;
+    }
+
+    .ideas-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .ideas-carousel {
+        grid-template-columns: 1fr;
+    }
+
+    .ideas-carousel .idea-card:last-child {
+        display: block;
+    }
+
+    .idea-card > p {
+        min-height: auto;
+    }
+
+    .submission-steps {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .idea-form {
+        padding: 22px;
+    }
+
+    .my-idea-item {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+/* =========================================
+   ANIMAÇÕES E INTERAÇÕES — HACKOLÂNDIA
+========================================= */
+
+@keyframes solutionsFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes solutionsGlow {
+    0%, 100% {
+        box-shadow: 0 0 0 rgba(169,154,255,0);
+    }
+
+    50% {
+        box-shadow: 0 0 28px rgba(169,154,255,.12);
+    }
+}
+
+@keyframes successPulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(117,214,154,0);
+    }
+
+    50% {
+        box-shadow: 0 0 0 5px rgba(117,214,154,.12);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(117,214,154,0);
+    }
+}
+
+@keyframes spinnerRotate {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.solutions-hero-content > * {
+    animation: solutionsFadeUp .8s ease both;
+}
+
+.solutions-hero-content > *:nth-child(2) {
+    animation-delay: .12s;
+}
+
+.solutions-hero-content > *:nth-child(3) {
+    animation-delay: .22s;
+}
+
+.solutions-hero-content > *:nth-child(4) {
+    animation-delay: .32s;
+}
+
+.reveal-on-scroll {
+    opacity: 0;
+    transform: translateY(25px);
+    transition:
+        opacity .7s ease,
+        transform .7s ease;
+}
+
+.reveal-on-scroll.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.idea-card {
+    position: relative;
+    overflow: hidden;
+    height: 100%;
+    transition:
+        transform .35s ease,
+        border-color .35s ease,
+        box-shadow .35s ease;
+}
+
+.idea-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 70%;
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--accent),
+        transparent
+    );
+    transition: left .6s ease;
+}
+
+.idea-card:hover {
+    transform: translateY(-7px);
+    border-color: rgba(169,154,255,.55);
+    box-shadow: 0 15px 40px rgba(0,0,0,.2);
+}
+
+.idea-card:hover::before {
+    left: 120%;
+}
+
+.idea-card.card-enter {
+    animation: solutionsFadeUp .5s ease both;
+}
+
+.idea-symbol {
+    transition: transform .35s ease;
+}
+
+.idea-card:hover .idea-symbol {
+    transform: translateY(-4px) scale(1.12);
+}
+
+.carousel-controls button {
+    transition:
+        background .25s ease,
+        color .25s ease,
+        transform .25s ease,
+        opacity .25s ease;
+}
+
+.carousel-controls button:hover:not(:disabled) {
+    transform: translateY(-3px);
+}
+
+.carousel-controls button:disabled {
+    opacity: .35;
+    cursor: not-allowed;
+}
+
+.carousel-indicators button {
+    transition:
+        width .3s ease,
+        background .3s ease,
+        transform .3s ease;
+}
+
+.carousel-indicators button:hover {
+    transform: scale(1.2);
+}
+
+.carousel-empty {
+    grid-column: 1 / -1;
+    width: 100%;
+}
+
+.idea-form {
+    transition:
+        border-color .3s ease,
+        box-shadow .3s ease;
+}
+
+.idea-form:focus-within {
+    border-color: rgba(169,154,255,.35);
+}
+
+.idea-form.is-success {
+    animation: successPulse .7s ease;
+    border-color: rgba(117,214,154,.5);
+}
+
+.submit-button {
+    position: relative;
+    overflow: hidden;
+}
+
+.submit-button:disabled {
+    opacity: .75;
+    cursor: wait;
+    transform: none;
+}
+
+.loading-spinner {
+    display: inline-block;
+    width: 13px;
+    height: 13px;
+    border: 2px solid rgba(8,11,19,.25);
+    border-top-color: #080B13;
+    border-radius: 50%;
+    animation: spinnerRotate .7s linear infinite;
+}
+
+.form-feedback.success {
+    animation: solutionsFadeUp .35s ease both;
+}
+
+.form-feedback a,
+.empty-ideas a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.form-feedback a:hover,
+.empty-ideas a:hover {
+    color: white;
+}
+
+.my-idea-item {
+    animation: solutionsFadeUp .45s ease both;
+    transition:
+        transform .25s ease,
+        border-color .25s ease;
+}
+
+.my-idea-item:hover {
+    transform: translateX(4px);
+    border-color: rgba(169,154,255,.35);
+}
+
+.idea-status.rejected {
+    color: #ff8585;
+    background: rgba(255,133,133,.1);
+}
+
+.idea-status.approved {
+    color: #75d69a;
+    background: rgba(117,214,154,.12);
+}
+
+.idea-status.pending {
+    color: #e7c46c;
+    background: rgba(231,196,108,.1);
+}
+
+/* O JavaScript controla quais cards ficam visíveis */
+
+.ideas-carousel .idea-card[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 950px) {
+    .ideas-carousel .idea-card:last-child {
+        display: block !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+
+    .reveal-on-scroll {
+        opacity: 1;
+        transform: none;
+    }
+}
+.ideas-carousel .idea-card[hidden] {
+    display: none !important;
+}
+
+/* Ajustes do carrossel dinâmico */
+
+.ideas-carousel {
+    align-items: stretch;
+}
+
+.carousel-empty {
+    min-height: 180px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    animation: solutionsFadeUp .5s ease both;
+}
+
+.carousel-empty p {
+    text-align: center;
+}
+
+.ideas-carousel .idea-card {
+    animation: solutionsFadeUp .45s ease both;
+}
+
+.carousel-controls button:disabled {
+    opacity: .35;
+    cursor: not-allowed;
+}
+
+.idea-form.is-success {
+    animation: successPulse .7s ease;
+}

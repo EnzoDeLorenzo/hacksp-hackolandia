@@ -1,0 +1,124 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080B13">
+    <title>Minha conta | Hackolândia</title>
+
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/conta.css">
+</head>
+<body>
+
+    <header class="navbar">
+    <a href="index.html" class="logo">HACKOLÂNDIA<span>.</span></a>
+
+    <nav class="nav-links" id="navLinks">
+        <a href="index.html">Início</a>
+        <a href="abrigos.html">Abrigos</a>
+        <a href="prevencao.html">Prevenção</a>
+        <a href="solucoes.html" >Soluções</a>
+        
+        <a href="simulacao.html" >Simulação</a>
+        <a href="entrar.html"class="active" id="accountLink">Entrar</a>
+    </nav>
+
+    <a href="entrar.html" class="nav-button" id="navSubmitButton">
+        Enviar uma ideia
+    </a>
+
+    <button
+        class="menu-toggle"
+        id="menuToggle"
+        aria-label="Abrir menu"
+        aria-expanded="false"
+    >
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+</header>
+
+    <main class="account-page">
+        <section class="account-card">
+
+            <div class="account-heading">
+                <span class="eyebrow">ACESSO AO SISTEMA</span>
+                <h1>Sua conta na <span>Hackolândia.</span></h1>
+                <p>
+                    Entre para acompanhar suas contribuições e participar
+                    dos esforços de sobrevivência.
+                </p>
+            </div>
+
+            <div id="accountPanel" class="account-panel" hidden>
+                <div class="status-indicator"></div>
+                <h2>Você está conectado.</h2>
+                <p id="userEmail"></p>
+                <button id="logoutButton" class="account-button secondary">
+                    Sair da conta
+                </button>
+            </div>
+
+            <div id="authPanel">
+                <div class="auth-tabs">
+                    <button class="auth-tab active" id="loginTab" type="button">
+                        Entrar
+                    </button>
+                    <button class="auth-tab" id="signupTab" type="button">
+                        Criar conta
+                    </button>
+                </div>
+
+                <form id="loginForm" class="auth-form">
+                    <label for="loginEmail">E-mail</label>
+                    <input id="loginEmail" type="email"
+                        placeholder="seu@email.com" required>
+
+                    <label for="loginPassword">Senha</label>
+                    <input id="loginPassword" type="password"
+                        placeholder="Sua senha" required minlength="6">
+
+                    <button class="account-button" type="submit">
+                        Entrar na plataforma
+                    </button>
+                </form>
+
+                <form id="signupForm" class="auth-form" hidden>
+                    <label for="signupName">Nome</label>
+                    <input id="signupName" type="text"
+                        placeholder="Como devemos chamar você?" required
+                        maxlength="60">
+
+                    <label for="signupEmail">E-mail</label>
+                    <input id="signupEmail" type="email"
+                        placeholder="seu@email.com" required>
+
+                    <label for="signupPassword">Senha</label>
+                    <input id="signupPassword" type="password"
+                        placeholder="Mínimo de 6 caracteres"
+                        required minlength="6">
+
+                    <button class="account-button" type="submit">
+                        Criar minha conta
+                    </button>
+                </form>
+            </div>
+
+            <p id="authMessage" class="auth-message" role="status"
+                aria-live="polite"></p>
+
+            <div class="account-footer">
+                <span>HACKOLÂNDIA GOVERNMENT NETWORK</span>
+                <span>SECURE ACCESS // AUTH SYSTEM</span>
+            </div>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/conta.js"></script>
+</body>
+</html>

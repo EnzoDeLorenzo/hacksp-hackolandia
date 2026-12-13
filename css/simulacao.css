@@ -1,0 +1,328 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #070b10;
+    color: #f3f5f7;
+    font-family: Arial, sans-serif;
+}
+
+.simulation-header {
+    min-height: 90px;
+    padding: 20px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    border-bottom: 1px solid #202a35;
+    background: #0a1018;
+}
+
+.back-link {
+    color: #aebdca;
+    text-decoration: none;
+}
+
+.header-title {
+    text-align: center;
+}
+
+.header-title span,
+.eyebrow,
+.data-label {
+    color: #7f9caf;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.header-title h1 {
+    margin: 6px 0 0;
+    font-size: 21px;
+}
+
+.simulation-status {
+    color: #7ee0a0;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.simulation-container {
+    width: min(1200px, 90%);
+    margin: 55px auto;
+}
+
+.simulation-intro {
+    margin-bottom: 30px;
+}
+
+.simulation-intro h2 {
+    font-size: clamp(28px, 4vw, 42px);
+    margin: 12px 0;
+}
+
+.simulation-intro p {
+    max-width: 650px;
+    color: #94a3b2;
+    line-height: 1.7;
+}
+
+.simulation-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 290px;
+    gap: 20px;
+}
+
+.planet-panel {
+    position: relative;
+    min-height: 480px;
+    overflow: hidden;
+    border: 1px solid #263544;
+    border-radius: 14px;
+    background:
+        radial-gradient(circle at center, #152535 0%, #080e16 65%);
+}
+
+#planetCanvas {
+    position: absolute;
+    inset: 0;
+}
+
+#planetCanvas canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.planet-label {
+    position: absolute;
+    top: 22px;
+    left: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    pointer-events: none;
+}
+
+.planet-label span {
+    font-size: 9px;
+    color: #7f9caf;
+    letter-spacing: 2px;
+}
+
+.planet-label strong {
+    font-size: 13px;
+}
+
+.planet-help {
+    position: absolute;
+    bottom: 20px;
+    width: 100%;
+    text-align: center;
+    color: #9aabb9;
+    font-size: 11px;
+    pointer-events: none;
+}
+
+.data-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.data-card {
+    padding: 22px;
+    border: 1px solid #263544;
+    border-radius: 12px;
+    background: #0c141e;
+}
+
+.data-card h3 {
+    margin: 13px 0 7px;
+    font-size: 20px;
+}
+
+.data-card p {
+    color: #93a3b1;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.star-indicator {
+    width: 34px;
+    height: 34px;
+    margin-top: 20px;
+    border-radius: 50%;
+    background: #fff1b0;
+    box-shadow: 0 0 30px 10px #f7c96a;
+    transition: 0.3s;
+}
+
+.temperature-display {
+    display: flex;
+    align-items: baseline;
+    margin: 22px 0;
+}
+
+.temperature-display strong {
+    font-size: 43px;
+}
+
+.temperature-display span {
+    color: #8fa3b5;
+    font-size: 20px;
+}
+
+.thermometer-track {
+    height: 8px;
+    overflow: hidden;
+    border-radius: 10px;
+    background: #263544;
+}
+
+#thermometerFill {
+    width: 100%;
+    height: 100%;
+    border-radius: 10px;
+    background: #f0a34d;
+    transition: width 0.2s, background 0.2s;
+}
+
+#temperatureStatus {
+    display: block;
+    margin-top: 10px;
+    color: #92a5b5;
+    font-size: 11px;
+}
+
+.event-card {
+    flex: 1;
+}
+
+.event-card h3 {
+    font-size: 17px;
+}
+
+.timeline-panel {
+    margin-top: 22px;
+    padding: 28px;
+    border: 1px solid #263544;
+    border-radius: 14px;
+    background: #0c141e;
+}
+
+.timeline-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.timeline-heading h2 {
+    margin: 9px 0 25px;
+    font-size: 22px;
+}
+
+#timelinePercentage {
+    color: #8bc9ef;
+    font-size: 14px;
+}
+
+#timelineSlider {
+    width: 100%;
+    accent-color: #72bce9;
+    cursor: pointer;
+}
+
+.timeline-labels {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 12px;
+    color: #91a3b3;
+    font-size: 10px;
+}
+
+.timeline-controls {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+.timeline-controls button {
+    padding: 12px 20px;
+    border: 1px solid #344b60;
+    border-radius: 7px;
+    background: #142332;
+    color: white;
+    cursor: pointer;
+}
+
+#playButton {
+    background: #27648b;
+    border-color: #27648b;
+}
+
+.timeline-controls button:hover {
+    filter: brightness(1.2);
+}
+
+.simulation-disclaimer {
+    margin: 20px 0;
+    color: #718394;
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+@media (max-width: 800px) {
+    .simulation-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .planet-panel {
+        min-height: 380px;
+    }
+
+    .data-panel {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .event-card {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 520px) {
+    .simulation-header {
+        flex-wrap: wrap;
+    }
+
+    .header-title {
+        order: 3;
+        width: 100%;
+    }
+
+    .simulation-container {
+        width: 92%;
+        margin: 35px auto;
+    }
+
+    .data-panel {
+        grid-template-columns: 1fr;
+    }
+
+    .event-card {
+        grid-column: auto;
+    }
+
+    .timeline-panel {
+        padding: 20px 14px;
+    }
+
+    .timeline-labels {
+        font-size: 8px;
+    }
+}

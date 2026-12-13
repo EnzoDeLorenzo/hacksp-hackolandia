@@ -1,0 +1,465 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080B13">
+
+    <title>Dashboard | Hackolândia</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+
+<body>
+
+    <div class="dashboard-layout">
+
+        <aside class="sidebar" id="sidebar">
+
+            <a href="index.html" class="brand">
+                <span class="brand-symbol">H</span>
+                <span>HACKOLÂNDIA<span class="brand-dot">.</span></span>
+            </a>
+
+            <div class="sidebar-label">MENU PRINCIPAL</div>
+
+            <nav class="sidebar-nav">
+
+                <a href="#overview" class="sidebar-link active">
+                    <span class="nav-icon">◫</span>
+                    Visão geral
+                </a>
+
+                <a href="#new-proposal" class="sidebar-link">
+                    <span class="nav-icon">＋</span>
+                    Enviar solução
+                </a>
+
+                <a href="#my-proposals" class="sidebar-link">
+                    <span class="nav-icon">▤</span>
+                    Minhas propostas
+                </a>
+
+                <a href="#my-reservations" class="sidebar-link">
+                    <span class="nav-icon">⌂</span>
+                    Minhas reservas
+                </a>
+
+                <a href="solucoes.html" class="sidebar-link">
+                    <span class="nav-icon">✳</span>
+                    Soluções públicas
+                </a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <div class="sidebar-label">NAVEGAÇÃO</div>
+
+                <a href="index.html" class="sidebar-link">
+                    <span class="nav-icon">⌂</span>
+                    Página inicial
+                </a>
+
+                <button class="sidebar-link logout-button" id="logoutButton">
+                    <span class="nav-icon">↪</span>
+                    Sair da conta
+                </button>
+
+                <div class="sidebar-footer">
+                    <span class="online-dot"></span>
+                    SISTEMA OPERACIONAL
+                </div>
+
+            </div>
+
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+
+                <button class="mobile-menu-button" id="mobileMenuButton" aria-label="Abrir menu">
+                    ☰
+                </button>
+
+                <div class="breadcrumb">
+                    <span>HACKOLÂNDIA</span>
+                    <span class="breadcrumb-divider">/</span>
+                    <strong>Dashboard</strong>
+                </div>
+
+                <div class="topbar-user">
+                    <div class="user-avatar" id="topAvatar">U</div>
+                    <span id="topUserName">Carregando...</span>
+                </div>
+
+            </header>
+
+            <div class="dashboard-container">
+
+                <!-- BOAS-VINDAS -->
+
+                <section class="welcome-section" id="overview">
+
+                    <div>
+                        <div class="eyebrow">
+                            <span class="eyebrow-line"></span>
+                            CENTRAL DE OPERAÇÕES
+                        </div>
+
+                        <h1>
+                            Olá, <span id="welcomeName">usuário</span>.
+                        </h1>
+
+                        <p>
+                            A humanidade precisa de ideias. Que bom ter você aqui.
+                        </p>
+                    </div>
+
+                    <div class="system-status">
+                        <span class="online-dot"></span>
+                        SISTEMA ATIVO
+                    </div>
+
+                </section>
+
+                <!-- ESTATÍSTICAS -->
+
+                <section class="stats-grid">
+
+                    <article class="stat-card">
+
+                        <div class="stat-top">
+                            <span>SUAS PROPOSTAS</span>
+                            <span class="stat-icon">▤</span>
+                        </div>
+
+                        <strong id="totalCount">0</strong>
+                        <p>Total de ideias enviadas</p>
+
+                    </article>
+
+                    <article class="stat-card">
+
+                        <div class="stat-top">
+                            <span>EM ANÁLISE</span>
+                            <span class="stat-icon pending-icon">◷</span>
+                        </div>
+
+                        <strong id="pendingCount">0</strong>
+                        <p>Aguardando avaliação</p>
+
+                    </article>
+
+                    <article class="stat-card">
+
+                        <div class="stat-top">
+                            <span>APROVADAS</span>
+                            <span class="stat-icon approved-icon">✓</span>
+                        </div>
+
+                        <strong id="approvedCount">0</strong>
+                        <p>Ideias selecionadas</p>
+
+                    </article>
+
+                    <article class="stat-card">
+
+                        <div class="stat-top">
+                            <span>REJEITADAS</span>
+                            <span class="stat-icon rejected-icon">×</span>
+                        </div>
+
+                        <strong id="rejectedCount">0</strong>
+                        <p>Não selecionadas</p>
+
+                    </article>
+
+                </section>
+
+                <!-- CONTEÚDO PRINCIPAL -->
+
+                <section class="dashboard-grid">
+
+                    <div class="main-column">
+
+                        <!-- ENVIAR PROPOSTA -->
+
+                        <section class="panel proposal-panel" id="new-proposal">
+
+                            <div class="panel-heading">
+
+                                <div>
+                                    <div class="eyebrow">CONTRIBUA COM O FUTURO</div>
+                                    <h2>Enviar uma solução</h2>
+                                    <p>
+                                        Compartilhe uma ideia que possa ajudar a humanidade.
+                                    </p>
+                                </div>
+
+                                <span class="panel-heading-icon">✳</span>
+
+                            </div>
+
+                            <form id="proposalForm">
+
+                                <div class="form-field">
+
+                                    <label for="proposalTitle">
+                                        Nome da proposta
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="proposalTitle"
+                                        maxlength="80"
+                                        placeholder="Ex.: Sistema de energia alternativa"
+                                        required
+                                    >
+
+                                </div>
+
+                                <div class="form-field">
+
+                                    <label for="proposalCategory">
+                                        Categoria
+                                    </label>
+
+                                    <select id="proposalCategory" required>
+
+                                        <option value="" disabled selected>
+                                            Selecione uma categoria
+                                        </option>
+
+                                        <option value="Energia">Energia</option>
+                                        <option value="Tecnologia">Tecnologia</option>
+                                        <option value="Ciência">Ciência</option>
+                                        <option value="Infraestrutura">Infraestrutura</option>
+                                        <option value="Alimentação">Alimentação</option>
+                                        <option value="Comunicação">Comunicação</option>
+                                        <option value="Transporte">Transporte</option>
+                                        <option value="Outros">Outros</option>
+
+                                    </select>
+
+                                </div>
+
+                                <div class="form-field">
+
+                                    <div class="label-row">
+
+                                        <label for="proposalDescription">
+                                            Descrição da ideia
+                                        </label>
+
+                                        <span id="descriptionCounter">0/1000</span>
+
+                                    </div>
+
+                                    <textarea
+                                        id="proposalDescription"
+                                        maxlength="1000"
+                                        minlength="20"
+                                        rows="6"
+                                        placeholder="Explique como sua ideia funcionaria e de que maneira ela poderia ajudar..."
+                                        required
+                                    ></textarea>
+
+                                </div>
+
+                                <div
+                                    class="form-feedback"
+                                    id="formFeedback"
+                                    role="status"
+                                ></div>
+
+                                <button
+                                    type="submit"
+                                    class="submit-button"
+                                    id="submitButton"
+                                >
+                                    <span>Enviar proposta</span>
+                                    <span>→</span>
+                                </button>
+
+                            </form>
+
+                        </section>
+
+                        <!-- MINHAS PROPOSTAS -->
+
+                        <section class="panel proposals-panel" id="my-proposals">
+
+                            <div class="panel-heading proposals-heading">
+
+                                <div>
+                                    <div class="eyebrow">ACOMPANHAMENTO</div>
+                                    <h2>Minhas propostas</h2>
+                                    <p>
+                                        Acompanhe o andamento das suas contribuições.
+                                    </p>
+                                </div>
+
+                                <span class="proposal-total" id="proposalTotal">
+                                    0 propostas
+                                </span>
+
+                            </div>
+
+                            <div id="myProposalsList" class="my-proposals-list">
+
+                                <div class="loading-state">
+                                    Carregando propostas...
+                                </div>
+
+                            </div>
+
+                        </section>
+
+                        <!-- MINHAS RESERVAS -->
+
+                        <section class="panel reservations-panel" id="my-reservations">
+
+                            <div class="panel-heading">
+
+                                <div>
+                                    <div class="eyebrow">SEU REFÚGIO</div>
+                                    <h2>Minhas reservas</h2>
+                                    <p>
+                                        Acompanhe os bunkers que você reservou.
+                                    </p>
+                                </div>
+
+                                <span class="panel-heading-icon">⌂</span>
+
+                            </div>
+
+                            <div
+                                id="myReservationsList"
+                                class="my-reservations-list"
+                            >
+
+                                <div class="loading-state">
+                                    Carregando suas reservas...
+                                </div>
+
+                            </div>
+
+                            
+
+                        </section>
+
+                    </div>
+
+                    <!-- COLUNA LATERAL -->
+
+                    <aside class="side-column">
+
+                        <!-- MISSÃO -->
+
+                        <section class="mission-card">
+
+                            <div class="mission-symbol">✦</div>
+
+                            <div class="eyebrow">NOSSA MISSÃO</div>
+
+                            <h3>
+                                O futuro ainda pode ser construído.
+                            </h3>
+
+                            <p>
+                                Conhecimento, colaboração e criatividade são nossas maiores ferramentas.
+                            </p>
+
+                            <a href="solucoes.html">
+                                Explorar soluções <span>→</span>
+                            </a>
+
+                        </section>
+
+                        <!-- PERFIL -->
+
+                        <section class="panel account-panel">
+
+                            <div class="eyebrow">SUA CONTA</div>
+
+                            <h3>Perfil de usuário</h3>
+
+                            <div class="profile-info">
+
+                                <div class="profile-avatar" id="profileAvatar">
+                                    U
+                                </div>
+
+                                <div>
+                                    <strong id="profileName">
+                                        Carregando...
+                                    </strong>
+
+                                    <span id="profileEmail">...</span>
+                                </div>
+
+                            </div>
+
+                            <div class="account-divider"></div>
+
+                            <div class="account-detail">
+                                <span>Tipo de conta</span>
+                                <strong>Colaborador</strong>
+                            </div>
+
+                            <div class="account-detail">
+                                <span>Status</span>
+
+                                <strong class="account-active">
+                                    <span class="online-dot"></span>
+                                    Ativa
+                                </strong>
+                            </div>
+
+                        </section>
+
+                    </aside>
+
+                </section>
+
+                <!-- RODAPÉ -->
+
+                <footer class="dashboard-footer">
+
+                    <span>
+                        HACKOLÂNDIA<span class="brand-dot">.</span>
+                    </span>
+
+                    <span>
+                        UM FUTURO. MUITAS POSSIBILIDADES.
+                    </span>
+
+                </footer>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- SCRIPTS -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/dashboard.js"></script>
+
+</body>
+
+</html>

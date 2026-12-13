@@ -1,0 +1,231 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Abrigos — Hackolândia</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/abrigos.css">
+</head>
+
+<body>
+
+<header class="navbar">
+    <a href="index.html" class="logo">HACKOLÂNDIA<span>.</span></a>
+
+    <nav class="nav-links" id="navLinks">
+        <a href="index.html">Início</a>
+        <a href="abrigos.html" class="active">Abrigos</a>
+        <a href="prevencao.html">Prevenção</a>
+        <a href="solucoes.html" >Soluções</a>
+        
+        <a href="simulacao.html" >Simulação</a>
+        <a href="entrar.html" id="accountLink">Entrar</a>
+    </nav>
+
+    <a href="entrar.html" class="nav-button" id="navSubmitButton">
+        Enviar uma ideia
+    </a>
+
+    <button
+        class="menu-toggle"
+        id="menuToggle"
+        aria-label="Abrir menu"
+        aria-expanded="false"
+    >
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+</header>
+
+<main class="shelters-page">
+
+    <section class="shelters-hero">
+
+        <div class="shelters-hero-content">
+
+            <span class="eyebrow">DEPARTAMENTO DE PROTEÇÃO PLANETÁRIA</span>
+
+            <h1>
+                Um lugar<br>
+                para <span>recomeçar.</span>
+            </h1>
+
+            <p>
+                O futuro de Hackolândia depende da preparação
+                de sua população. Conheça os abrigos disponíveis
+                e encontre um espaço seguro para sua família.
+            </p>
+
+            <div class="shelter-alert">
+                <span class="alert-dot"></span>
+                PROGRAMA DE RESERVAS SIMULADAS ATIVO
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <section class="shelters-catalog">
+
+        <div class="catalog-heading">
+
+            <div>
+                <span class="eyebrow">REDE DE PROTEÇÃO / 005</span>
+                <h2>Abrigos disponíveis</h2>
+                <p>Conheça as estruturas de proteção de Hackolândia.</p>
+            </div>
+
+            <span class="catalog-count" id="shelterCount">
+                03 ESTRUTURAS
+            </span>
+
+        </div>
+
+
+        <div class="shelter-filters">
+
+            <button class="filter-button active" data-filter="all">
+                Todos
+            </button>
+
+            <button class="filter-button" data-filter="premium">
+                Premium
+            </button>
+
+            <button class="filter-button" data-filter="family">
+                Familiares
+            </button>
+
+            <button class="filter-button" data-filter="research">
+                Científicos
+            </button>
+
+        </div>
+
+
+        <div class="shelters-grid" id="sheltersGrid">
+            <!-- Cards gerados pelo JavaScript -->
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- MODAL DO ABRIGO -->
+
+<div class="modal-overlay" id="shelterModal" aria-hidden="true">
+
+    <div class="shelter-modal" role="dialog"
+        aria-modal="true" aria-labelledby="modalTitle">
+
+        <button class="modal-close" id="modalClose"
+            aria-label="Fechar">×</button>
+
+        <div class="modal-image" id="modalImage"></div>
+
+        <div class="modal-content">
+
+            <span class="eyebrow" id="modalCategory"></span>
+
+            <h2 id="modalTitle"></h2>
+
+            <p id="modalDescription"></p>
+
+            <div class="modal-specifications">
+
+                <div>
+                    <span>CAPACIDADE</span>
+                    <strong id="modalCapacity"></strong>
+                </div>
+
+                <div>
+                    <span>QUARTOS</span>
+                    <strong id="modalRooms"></strong>
+                </div>
+
+                <div>
+                    <span>DISPONÍVEIS</span>
+                    <strong id="modalAvailable"></strong>
+                </div>
+
+            </div>
+
+            <h3>Infraestrutura</h3>
+
+            <div class="amenities-list" id="modalAmenities"></div>
+
+            <div class="reservation-box">
+
+                <div>
+                    <span class="price-label">VALOR POR QUARTO</span>
+                    <strong id="modalPrice"></strong>
+                    <small>Créditos fictícios de Hackolândia</small>
+                </div>
+
+                <div class="quantity-control">
+                    <button id="decreaseRooms" aria-label="Diminuir quartos">−</button>
+                    <span id="roomQuantity">1</span>
+                    <button id="increaseRooms" aria-label="Aumentar quartos">+</button>
+                </div>
+
+            </div>
+
+            <div class="reservation-total">
+                <span>VALOR TOTAL</span>
+                <strong id="modalTotal"></strong>
+            </div>
+
+            <button class="reserve-button" id="reserveButton">
+                Continuar para reserva →
+            </button>
+
+            <p class="modal-disclaimer">
+                Demonstração de reserva fictícia. Nenhum pagamento
+                real será realizado nesta versão.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<footer>
+    <a href="index.html" class="logo">HACKOLÂNDIA<span>.</span></a>
+    <p>Um planeta. Uma estrela. Uma última esperança.</p>
+    <span>© 2026 DEPARTAMENTO DE HACKOLÂNDIA</span>
+</footer>
+
+
+<script src="js/abrigos.js"></script>
+<div id="reservationPopup" class="reservation-popup">
+    <span>✓</span>
+    <div>
+        <strong>RESERVADO!</strong>
+        <p>Solicitação de reserva iniciada com sucesso.</p>
+    </div>
+</div>
+<div id="reservationPopup" class="reservation-popup">
+    <span class="reservation-popup-icon">✓</span>
+    <div>
+        <strong id="reservationPopupTitle">RESERVADO!</strong>
+        <p id="reservationPopupMessage">
+            Sua reserva foi registrada com sucesso.
+        </p>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,773 @@
+
+:root {
+    --background: #080B13;
+    --surface: #101522;
+    --surface-light: #171F30;
+    --text: #F3F4F8;
+    --muted: #929BAE;
+    --accent: #A99AFF;
+    --border: rgba(255,255,255,.09);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    background: var(--background);
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    background: var(--background);
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 82px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 100;
+    background: rgba(8,11,19,.78);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: var(--accent);
+}
+
+.navbar nav {
+    display: flex;
+    gap: 32px;
+}
+
+.navbar nav a {
+    color: var(--muted);
+    font-size: 13px;
+    transition: .3s;
+}
+
+.navbar nav a:hover {
+    color: white;
+}
+
+.nav-button {
+    border: 1px solid var(--border);
+    padding: 12px 18px;
+    border-radius: 5px;
+    font-size: 12px;
+    transition: .3s;
+}
+
+.nav-button:hover {
+    background: white;
+    color: black;
+}
+
+
+/* HERO */
+
+.hero {
+    min-height: 100vh;
+    height: 900px;
+    max-height: 1100px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 0 10%;
+    overflow: hidden;
+}
+
+.hero-image {
+    position: absolute;
+    inset: 0;
+    background:
+        url('../assets/images/planet.jpg')
+        center / cover no-repeat;
+    transform: scale(1.03);
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(90deg,
+        rgba(8,11,19,.95) 0%,
+        rgba(8,11,19,.55) 55%,
+        rgba(8,11,19,.05) 100%),
+        linear-gradient(0deg,
+        var(--background),
+        transparent 45%);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 650px;
+    padding-top: 60px;
+}
+
+.eyebrow {
+    color: var(--accent);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    display: block;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(70px, 10vw, 135px);
+    line-height: .88;
+    letter-spacing: -8px;
+    margin-bottom: 30px;
+}
+
+.hero h1 span,
+.section-heading h2 span,
+.story-step h2 span,
+.survival h2 span {
+    color: var(--accent);
+}
+
+.hero-content p {
+    color: #B1B8C8;
+    line-height: 1.8;
+    max-width: 400px;
+    font-size: 15px;
+    margin-bottom: 35px;
+}
+
+.primary-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 25px;
+    background: var(--accent);
+    color: #0A0B14;
+    padding: 17px 23px;
+    border-radius: 4px;
+    font-weight: 700;
+    font-size: 12px;
+    transition: .3s;
+}
+
+.primary-button:hover {
+    background: white;
+    transform: translateY(-3px);
+}
+
+.hero-footer {
+    position: absolute;
+    bottom: 35px;
+    left: 7%;
+    right: 7%;
+    display: flex;
+    justify-content: space-between;
+    font-size: 9px;
+    color: var(--muted);
+    letter-spacing: 2px;
+}
+
+
+/* APOCALIPSE */
+
+.apocalypse {
+    height: 320vh;
+    position: relative;
+    background: #080B13;
+}
+
+.apocalypse-sticky {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow: hidden;
+    background: #101827;
+}
+
+.sky {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(180deg,
+        #111D36 0%,
+        #17223A 45%,
+        #080B13 100%);
+    transition: background 1s;
+}
+
+.star-light {
+    position: absolute;
+    width: 380px;
+    height: 380px;
+    border-radius: 50%;
+    background: #FFF0BD;
+    top: 15%;
+    right: 15%;
+    box-shadow:
+        0 0 80px 30px rgba(255,208,120,.4),
+        0 0 200px 100px rgba(255,180,90,.15);
+    transition: opacity .4s, filter .4s;
+}
+
+.apocalypse-planet {
+    position: absolute;
+    width: 120%;
+    height: 65%;
+    bottom: -42%;
+    left: -10%;
+    border-radius: 50%;
+    background:
+        url('../assets/images/frozen-planet.jpg')
+        center / cover no-repeat;
+    box-shadow: 0 -40px 100px rgba(80,120,180,.15);
+    transition: filter 1s;
+}
+
+.apocalypse-content {
+    position: relative;
+    z-index: 5;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    padding: 0 10%;
+}
+
+.story-step {
+    position: absolute;
+    max-width: 540px;
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity .8s, transform .8s;
+}
+
+.story-step.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.story-step h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(50px, 7vw, 90px);
+    line-height: .98;
+    letter-spacing: -4px;
+    margin-bottom: 25px;
+}
+
+.story-step p {
+    max-width: 420px;
+    color: #AEB8C9;
+    line-height: 1.9;
+    font-size: 14px;
+}
+
+.scroll-indicator {
+    position: absolute;
+    bottom: 35px;
+    left: 10%;
+    z-index: 10;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: var(--muted);
+}
+
+.scroll-indicator span {
+    display: block;
+    font-size: 22px;
+    margin-top: 10px;
+}
+
+
+/* EVIDÊNCIAS */
+
+.evidence,
+.statistics {
+    padding: 150px 10%;
+    background: var(--background);
+}
+
+.section-heading {
+    max-width: 650px;
+    margin-bottom: 75px;
+}
+
+.section-heading h2,
+.survival h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(48px, 7vw, 80px);
+    letter-spacing: -4px;
+    line-height: 1;
+    margin-bottom: 25px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    max-width: 520px;
+    line-height: 1.9;
+    font-size: 14px;
+}
+
+.evidence-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.evidence-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 30px;
+    min-height: 290px;
+    position: relative;
+    transition: .3s;
+}
+
+.evidence-card:hover {
+    transform: translateY(-7px);
+    border-color: rgba(169,154,255,.5);
+    background: var(--surface-light);
+}
+
+.card-number {
+    position: absolute;
+    right: 25px;
+    top: 25px;
+    color: #596174;
+    font-size: 12px;
+}
+
+.card-icon {
+    color: var(--accent);
+    font-size: 35px;
+    margin-bottom: 25px;
+}
+
+.evidence-card h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+.evidence-card p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.card-tag {
+    color: var(--accent);
+    font-size: 9px;
+    letter-spacing: 1.5px;
+}
+
+
+/* ESTATÍSTICAS */
+
+.statistics {
+    background: #0D1220;
+}
+
+.statistics-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+.stat {
+    padding: 35px 0;
+    border-top: 1px solid var(--border);
+}
+
+.stat strong {
+    display: block;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(45px, 7vw, 90px);
+    letter-spacing: -5px;
+    margin-bottom: 15px;
+}
+
+.stat span {
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 2px;
+}
+
+.disclaimer {
+    margin-top: 45px;
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+
+/* SOBREVIVÊNCIA */
+
+.survival {
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    padding: 120px 10%;
+    background:
+        linear-gradient(90deg,
+        rgba(8,11,19,.98),
+        rgba(8,11,19,.55)),
+        url('../assets/images/frozen-planet.jpg')
+        center / cover;
+}
+
+.survival-content {
+    max-width: 600px;
+}
+
+.survival-content p {
+    color: #B0B8C9;
+    font-size: 14px;
+    line-height: 1.9;
+    margin: 25px 0 35px;
+}
+
+.survival-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.secondary-button {
+    border: 1px solid var(--border);
+    padding: 17px 23px;
+    border-radius: 4px;
+    font-size: 12px;
+    transition: .3s;
+}
+
+.secondary-button:hover {
+    background: white;
+    color: black;
+}
+
+
+/* FOOTER */
+
+footer {
+    padding: 45px 10%;
+    background: #06080E;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+footer p,
+footer > span {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 900px) {
+
+    .navbar {
+        padding: 0 5%;
+    }
+
+    .navbar nav {
+        display: none;
+    }
+
+    .evidence-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero {
+        padding: 0 7%;
+    }
+
+    .star-light {
+        width: 220px;
+        height: 220px;
+        right: 8%;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .navbar {
+        height: 70px;
+    }
+
+    .nav-button {
+        font-size: 10px;
+        padding: 10px;
+    }
+
+    .hero h1 {
+        letter-spacing: -5px;
+    }
+
+    .hero-footer {
+        font-size: 7px;
+    }
+
+    .evidence,
+    .statistics {
+        padding: 100px 7%;
+    }
+
+    .evidence-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .statistics-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .story-step h2 {
+        letter-spacing: -2px;
+    }
+
+    .apocalypse-content {
+        padding: 0 7%;
+    }
+
+    .survival {
+        padding: 100px 7%;
+    }
+
+    footer {
+        padding: 40px 7%;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* NAVEGAÇÃO RESPONSIVA */
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+.nav-links a {
+    color: var(--muted);
+    font-size: 13px;
+    transition: color .3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: white;
+}
+
+.menu-toggle {
+    display: none;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+    width: 35px;
+    padding: 5px;
+}
+
+.menu-toggle span {
+    display: block;
+    height: 2px;
+    background: white;
+    margin: 6px 0;
+    transition: .3s;
+}
+
+@media (max-width: 900px) {
+
+    .menu-toggle {
+        display: block;
+        z-index: 102;
+    }
+
+    .nav-links {
+        position: absolute;
+        top: 70px;
+        right: 5%;
+        width: min(280px, 90vw);
+        padding: 25px;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 25px;
+        background: #101522;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-10px);
+        transition: .3s;
+    }
+
+    .nav-links.open {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+    .nav-button {
+        display: none;
+    }
+
+    .navbar nav {
+        display: flex;
+    }
+}
+
+@media (max-width: 400px) {
+    .logo {
+        font-size: 17px;
+    }
+}
+
+
+/* =========================================
+   ISOLAMENTO DO PAINEL ADMINISTRATIVO
+========================================= */
+
+/* Evita conflitos com estilos das páginas públicas */
+body.admin-page .admin-main {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--admin-text);
+}
+
+body.admin-page .admin-main h1,
+body.admin-page .admin-main h2,
+body.admin-page .admin-main h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    line-height: 1.2;
+    letter-spacing: normal;
+    transform: none;
+}
+
+body.admin-page .admin-main .section-heading {
+    position: static;
+    max-width: none;
+    margin: 0 0 22px;
+    padding: 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+body.admin-page .admin-main .section-heading h2 {
+    font-size: 19px;
+    margin: 0;
+    line-height: 1.2;
+    letter-spacing: normal;
+}
+
+body.admin-page .admin-main .section-heading p {
+    max-width: none;
+    margin: 6px 0 0;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+body.admin-page .admin-sidebar .admin-logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 23px;
+    letter-spacing: -1px;
+}
+
+body.admin-page .admin-main button {
+    font-family: 'DM Sans', sans-serif;
+    line-height: 1.3;
+}
+
+body.admin-page .admin-main a {
+    text-decoration: none;
+}
+
+body.admin-page .admin-main p {
+    line-height: 1.6;
+}
+
+body.admin-page .admin-main .stat-card h3 {
+    font-size: 29px;
+    line-height: 1;
+    letter-spacing: -1px;
+}
+
+body.admin-page .admin-main .panel-heading h3 {
+    font-size: 13px;
+}
+
+body.admin-page .admin-main .proposal-row {
+    line-height: 1.4;
+}
+
+body.admin-page .admin-main .proposal-row strong {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+}
+
+body.admin-page .admin-main .proposal-row button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 34px;
+    white-space: nowrap;
+}
+
+body.admin-page .admin-main .proposal-search {
+    min-height: 40px;
+}
+
+body.admin-page .admin-main .modal-header h2 {
+    font-size: 18px;
+    line-height: 1.3;
+}
+
+/* Evita que o menu global interfira no painel */
+body.admin-page .navbar {
+    display: none;
+}
+
+/* Corrige o cabeçalho em telas menores */
+@media (max-width: 760px) {
+    body.admin-page .admin-main .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}

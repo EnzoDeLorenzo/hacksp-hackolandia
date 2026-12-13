@@ -1,0 +1,268 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Soluções | Hackolândia</title>
+
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/solucoes.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<header class="navbar">
+    <a href="index.html" class="logo">HACKOLÂNDIA<span>.</span></a>
+
+    <nav class="nav-links" id="navLinks">
+        <a href="index.html">Início</a>
+        <a href="abrigos.html">Abrigos</a>
+        <a href="prevencao.html">Prevenção</a>
+        <a href="solucoes.html" class="active">Soluções</a>
+        
+        <a href="simulacao.html" >Simulação</a>
+        <a href="entrar.html" id="accountLink">Entrar</a>
+    </nav>
+
+    <a href="entrar.html" class="nav-button" id="navSubmitButton">
+        Enviar uma ideia
+    </a>
+
+    <button
+        class="menu-toggle"
+        id="menuToggle"
+        aria-label="Abrir menu"
+        aria-expanded="false"
+    >
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+</header>
+
+<main>
+
+    <!-- HERO -->
+
+    <section class="solutions-hero">
+        <div class="solutions-hero-content">
+
+            <span class="eyebrow">
+                CENTRAL DE INOVAÇÃO · HACKOLÂNDIA
+            </span>
+
+            <h1>
+                Uma ideia pode mudar o
+                <span>destino de todos.</span>
+            </h1>
+
+            <p>
+                O futuro de Hackolândia não depende de uma única pessoa.
+                Conheça as propostas da comunidade, descubra novas
+                possibilidades e ajude a construir soluções para
+                um mundo sem luz.
+            </p>
+
+            <a href="entrar.html" class="primary-button" id="heroSubmitButton">
+                Compartilhar uma ideia <span>→</span>
+            </a>
+
+        </div>
+
+        <div class="hero-coordinates">
+            <span>SETOR DE INOVAÇÃO</span>
+            <strong>HK-04 / 2026</strong>
+        </div>
+    </section>
+
+
+    <!-- INTRODUÇÃO -->
+
+    <section class="solutions-intro">
+
+        <div>
+            <span class="eyebrow">01 — INTELIGÊNCIA COLETIVA</span>
+
+            <h2>O próximo grande avanço pode vir de você.</h2>
+        </div>
+
+        <p>
+            Energia alternativa, produção de alimentos, comunicação,
+            preservação ambiental e infraestrutura. Toda contribuição
+            pode ajudar a ampliar nossas possibilidades de sobrevivência.
+        </p>
+
+    </section>
+
+
+    <!-- CARROSSEL DE SOLUÇÕES -->
+
+    <section class="ideas-section">
+
+        <div class="ideas-heading">
+
+            <div>
+                <span class="eyebrow">02 — BANCO DE SOLUÇÕES</span>
+
+                <h2>Ideias em destaque.</h2>
+
+                <p>
+                    Propostas aprovadas pela equipe de avaliação.
+                </p>
+            </div>
+
+            <div class="carousel-controls">
+                <button
+                    id="previousIdea"
+                    type="button"
+                    aria-label="Ideia anterior"
+                >
+                    ←
+                </button>
+
+                <button
+                    id="nextIdea"
+                    type="button"
+                    aria-label="Próxima ideia"
+                >
+                    →
+                </button>
+            </div>
+
+        </div>
+
+        <div class="ideas-carousel" id="ideasCarousel">
+
+            <div class="empty-ideas carousel-empty">
+                <p>Carregando soluções...</p>
+            </div>
+
+        </div>
+
+        <div
+            class="carousel-indicators"
+            id="carouselIndicators"
+        ></div>
+
+    </section>
+
+
+    <!-- COMO FUNCIONA -->
+
+    <section class="submission-info">
+
+        <div class="submission-info-heading">
+
+            <span class="eyebrow">03 — PARTICIPE</span>
+
+            <h2>Da ideia à possibilidade.</h2>
+
+        </div>
+
+        <div class="submission-steps">
+
+            <article>
+                <span>01</span>
+
+                <h3>Envie sua proposta</h3>
+
+                <p>
+                    Explique sua ideia e o problema que ela pretende resolver.
+                </p>
+            </article>
+
+            <article>
+                <span>02</span>
+
+                <h3>Avaliação técnica</h3>
+
+                <p>
+                    A equipe analisa a viabilidade e o impacto da proposta.
+                </p>
+            </article>
+
+            <article>
+                <span>03</span>
+
+                <h3>Compartilhamento</h3>
+
+                <p>
+                    Ideias aprovadas passam a integrar o banco público
+                    de soluções.
+                </p>
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- CHAMADA PARA CONTRIBUIÇÃO -->
+
+    <section class="submit-section">
+
+        <div class="submit-intro">
+
+            <span class="eyebrow">04 — CONTRIBUA COM HACKOLÂNDIA</span>
+
+            <h2>Qual é a sua solução?</h2>
+
+            <p>
+                Não precisa ser uma invenção revolucionária.
+                Uma proposta simples, bem explicada, também pode
+                fazer diferença.
+            </p>
+
+            <div class="submission-notice">
+                <span>ⓘ</span>
+
+                <p>
+                    Todas as propostas passam por uma avaliação antes
+                    de serem publicadas no banco público de soluções.
+                </p>
+            </div>
+
+            <a
+                href="entrar.html"
+                class="submit-button"
+                id="submitIdeaButton"
+            >
+                Enviar minha ideia <span>→</span>
+            </a>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<footer class="footer">
+
+    <div class="footer-brand">
+        HACKOLÂNDIA<span>.</span>
+    </div>
+
+    <p>
+        O futuro também é construído por quem participa.
+    </p>
+
+    <span class="footer-copy">
+        © 2026 — CENTRAL DE INOVAÇÃO DE HACKOLÂNDIA
+    </span>
+
+</footer>
+
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+<script src="js/solucoes.js"></script>
+
+</body>
+</html>
